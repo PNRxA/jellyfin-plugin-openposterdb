@@ -13,7 +13,7 @@
                 <div class="verticalSection">
                     <h2 class="sectionTitle">OpenPosterDB</h2>
                     <p class="fieldDescription">
-                        Fetches posters, backdrops, logos and episode stills (with rating badges)
+                        Fetches posters, backdrops, logos, season posters and episode stills (with rating badges)
                         from a self-hosted OpenPosterDB instance, by each item's
                         IMDb / TMDB / TVDB id.
                     </p>
@@ -58,6 +58,15 @@
                         <span>Episode stills</span>
                     </label>
                 </div>
+                <div class="checkboxContainer checkboxContainer-withDescription">
+                    <label>
+                        <input is="emby-checkbox" type="checkbox" id="EnableSeasons" name="EnableSeasons" />
+                        <span>Season posters</span>
+                    </label>
+                    <div class="fieldDescription checkboxFieldDescription">
+                        Needs an OpenPosterDB version with season posters.
+                    </div>
+                </div>
 
                 <div class="inputContainer">
                     <label class="inputLabel inputLabelUnfocused" for="ExtraQuery">Extra query parameters (optional)</label>
@@ -92,6 +101,7 @@
                     page.querySelector('#EnableBackdrops').checked = config.EnableBackdrops !== false;
                     page.querySelector('#EnableLogos').checked = config.EnableLogos !== false;
                     page.querySelector('#EnableEpisodes').checked = config.EnableEpisodes !== false;
+                    page.querySelector('#EnableSeasons').checked = config.EnableSeasons !== false;
                     page.querySelector('#ExtraQuery').value = config.ExtraQuery || '';
                     Dashboard.hideLoadingMsg();
                 });
@@ -106,6 +116,7 @@
                     config.EnableBackdrops = page.querySelector('#EnableBackdrops').checked;
                     config.EnableLogos = page.querySelector('#EnableLogos').checked;
                     config.EnableEpisodes = page.querySelector('#EnableEpisodes').checked;
+                    config.EnableSeasons = page.querySelector('#EnableSeasons').checked;
                     config.ExtraQuery = page.querySelector('#ExtraQuery').value.trim();
                     ApiClient.updatePluginConfiguration(pluginId, config).then(function (result) {
                         Dashboard.processPluginConfigurationUpdateResult(result);
