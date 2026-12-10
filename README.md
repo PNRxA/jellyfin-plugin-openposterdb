@@ -1,7 +1,7 @@
 # Jellyfin Plugin — OpenPosterDB
 
 A Jellyfin remote image provider for [OpenPosterDB](https://github.com/PNRxA/openposterdb). It fetches
-posters, backdrops, logos and episode stills — with rating badges overlaid — from your OpenPosterDB
+posters, backdrops, logos, season posters and episode stills — with rating badges overlaid — from your OpenPosterDB
 instance and offers them as artwork for items in your library.
 
 The instance Base URL and API key are configurable, so the plugin points at whichever OpenPosterDB
@@ -10,7 +10,7 @@ instance you run.
 For each library item, it asks Jellyfin to fetch artwork from:
 
 ```
-{BaseUrl}/{ApiKey}/{id_type}/{poster|backdrop|logo|episode}-default/{id_value}.{jpg|png}
+{BaseUrl}/{ApiKey}/{id_type}/{poster|backdrop|logo|season|episode}-default/{id_value}.{jpg|png}
 ```
 
 …resolving `id_type`/`id_value` from the item's IMDb / TMDB / TVDB ids.
@@ -19,6 +19,9 @@ For each library item, it asks Jellyfin to fetch artwork from:
 
 - **Movies** — poster (Primary), backdrop, logo
 - **Series** — poster (Primary), backdrop, logo
+- **Seasons** — season poster (Primary) with season-level rating badges. Needs an OpenPosterDB
+  version with season posters; older versions have no `season-default` endpoint, so turn the
+  **Season posters** toggle off there.
 - **Episodes** — per-episode still with episode-level rating badges
 - Configurable **Base URL** + **API key**, validated against `/{ApiKey}/isValid`
 - Per-image-type toggles
@@ -36,7 +39,7 @@ For each library item, it asks Jellyfin to fetch artwork from:
 4. **Dashboard → Plugins → OpenPosterDB** and set:
    - **Base URL** — e.g. `https://openposterdb.com` or `http://your-host:3000`
    - **API key** — your 64-character OpenPosterDB key
-   - **Image-type toggles** — enable/disable posters, backdrops, logos and episode stills
+   - **Image-type toggles** — enable/disable posters, backdrops, logos, season posters and episode stills
    - **Extra query parameters** *(optional)* — appended to every request, e.g.
      `lang=de&imageSize=large&badge_size=l` (see the OpenPosterDB docs for the full list)
    - Click **Test connection** — it loads a sample poster to confirm the Base URL and key work.
@@ -53,6 +56,7 @@ For each library item, it asks Jellyfin to fetch artwork from:
 |------|--------------|---------------------------|
 | Movie | IMDb → TMDB → TVDB | `/imdb/poster-default/tt0111161.jpg`, `/tmdb/poster-default/movie-550.jpg` |
 | Series | IMDb → TMDB → TVDB | `/tmdb/poster-default/series-1396.jpg` |
+| Season | parent series id + season number | `/imdb/season-default/season-tt0903747-S1.jpg`, `/tmdb/season-default/season-1396-S1.jpg` |
 | Episode | parent series id + S/E | `/imdb/episode-default/episode-tt0903747-S1E1.jpg` |
 
 IMDb is preferred because it is the most reliably populated id and OpenPosterDB cross-resolves it via
@@ -115,6 +119,9 @@ net8.0 for 10.10) and the `Jellyfin.Controller` version in the `.csproj`, and up
 - **Episode stills missing** — OpenPosterDB needs the series id + season/episode numbers; items with
   no season/episode metadata are skipped. IMDb episode ratings additionally require an OMDb key on the
   OpenPosterDB side.
+- **Season posters missing** — check that your OpenPosterDB version has season posters, and that the
+  season has a season number. Seasons without their own artwork get the series poster with that
+  season's ratings.
 
 ## License
 

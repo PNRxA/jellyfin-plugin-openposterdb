@@ -18,6 +18,7 @@ namespace Jellyfin.Plugin.OpenPosterDB.Configuration
             EnableBackdrops = true;
             EnableLogos = true;
             EnableEpisodes = true;
+            EnableSeasons = true;
             ExtraQuery = string.Empty;
         }
 
@@ -51,6 +52,12 @@ namespace Jellyfin.Plugin.OpenPosterDB.Configuration
         /// Gets or sets a value indicating whether episode still images are offered.
         /// </summary>
         public bool EnableEpisodes { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether season posters are offered.
+        /// Needs an OpenPosterDB version with season posters.
+        /// </summary>
+        public bool EnableSeasons { get; set; }
 
         /// <summary>
         /// Gets or sets extra query parameters appended verbatim to every image
